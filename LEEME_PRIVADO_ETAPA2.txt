@@ -1,0 +1,5 @@
+RESULTADOS PRIVADOS DE ETAPA 2 - NO SUBIR A GITHUB
+Extrae dentro de la carpeta raiz del repositorio, junto a README.md.
+Estos archivos se guardan en data/private/derived y reports/private.
+La plantilla EDITABLE de revision comienza sin ninguna atribucion institucional confirmada. No sobrescribas tu copia si ya la has editado.
+El dominio de aproximadamente 802 km2 es un candidato, NO ha sido aprobado como area de estudio.

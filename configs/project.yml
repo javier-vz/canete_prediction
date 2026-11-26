@@ -26,3 +26,6 @@ analysis:
 outputs:
   private_dir: data/private/derived
   report_dir: reports/private
+reconciliation:
+  # Exact-coordinate concordance only; neither sheet proves institutional provenance.
+  excel_tolerance_m: 2

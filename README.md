@@ -1,16 +1,16 @@
 # Lower Cañete Valley — Archaeological Predictive Modelling
 
-> **EDICIÓN LIGERA CON DATOS:** incluye fuentes geoespaciales extraídas, grillas, inventario, KML, Excel, cuadernos históricos y resultados recalculados; **omite tres ZIP históricos grandes** (`Modelo con distancia...`, `todo para mapas...`, `primera salida...`). Para conservar íntegra la trazabilidad de todos los paquetes originales utiliza la edición COMPLETA. Los scripts de las etapas 00–04 pueden utilizar los archivos presentes en `data/private/raw/`.
+> **REPOSITORIO PÚBLICO:** incluye código, pruebas y documentación, **no** incluye coordenadas arqueológicas ni datos originales. Los paquetes locales privados COMPLETO y LIGERO contienen las fuentes necesarias. La edición LIGERA omite algunos ZIP históricos grandes, pero conserva los insumos preparados para ejecutar las etapas 00–06.
 
 **A reproducible reconstruction of archaeological inventories, spatial data and field-independent labels for a proposed JCAA paper.**
 
-> **Estado: ETAPA 1 · Reconstrucción de fuentes, inventario y grillas (verificada).**
-> Esta entrega es el **paquete completo de trabajo LOCAL**: incluye originales y resultados privados en `data/private/`, además de código y documentación. Para subir el proyecto a GitHub público, las ubicaciones quedan fuera mediante `.gitignore`.
-> El entrenamiento de modelos, la validación espacial y la integración con corredores están bloqueados hasta resolver la procedencia individual de registros y el soporte territorial común.
+> **Estado: ETAPA 2 · Conciliación documental y auditoría del dominio (implementadas, pendientes de resolución científica).**
+> El repositorio GitHub público incluye únicamente código, pruebas y documentación. Para ejecutarlo con datos reales se requiere la carpeta local `data/private/` del paquete completo o ligero.
+> El entrenamiento, la validación espacial y la integración con corredores permanecen bloqueados hasta resolver procedencia individual y dominio común.
 
 ## Alcance y contribución
 
-Este repositorio reelabora los datos y modelos predictivos de la tesis de Dina S. Cornejo Meza sobre el valle bajo de Cañete y prepara una comparación con el repositorio independiente [canete-corridor-model](https://github.com/javier-vz/canete-corridor-model). El estudio plantea cómo modelar evidencias arqueológicas usando inventarios incompletos sin confundir **falta de registro** con **ausencia verificada**.
+Este repositorio reelabora los datos y modelos predictivos de la tesis de Dina S. Cornejo Meza sobre el valle bajo de Cañete y prepara una comparación controlada con el modelo de corredores ya congelado, [canete-corridor-model-h4m](https://github.com/javier-vz/canete-corridor-model-h4m) (commit fijado en `docs/06_REFERENCIA_EXTERNA_H4M.md`). El estudio plantea cómo modelar evidencias arqueológicas usando inventarios incompletos sin confundir **falta de registro** con **ausencia verificada**.
 
 Los **188 registros puntuales** de `sitios_unificados_con_latlon.csv` son anteriores a las dos salidas de campo de Dina, de acuerdo con la confirmación del equipo. El CSV carece de fuente institucional por fila. **No se asigna automáticamente MINCUL ni PAVC a ningún punto.** La coincidencia espacial con las capas de MINCUL es una pista para revisión documental, no una identificación de fuente.
 
@@ -103,9 +103,9 @@ reports/private/
 
 El script 04 intersecta el dominio de corredores de 250 m con los centros de las celdas de 50 m. El solapamiento es **320 576 celdas de 50 m = 801,44 km²**, muy próximo a los 801,625 km² de la malla gruesa. Produce una tabla con la celda contenedora de 250 m (`parent_250m_cell_id`). **Es una propuesta de comparación, no la delimitación científica aprobada.**
 
-## Próximas etapas (todavía NO ejecutadas)
+## Próximas etapas y decisiones aún abiertas
 
-- **2 · Conciliación documental:** identificación por nombre/código MINCUL y por cuaderno PAVC; deduplicación conceptual sitio vs evidencia; versión arqueológica congelada antes de las salidas.
+- **2 · Conciliación documental:** implementados candidatos por nombre/código y proximidad y tabla editable; **sin asignaciones confirmadas**, sin deduplicación conceptual automática.
 - **3 · Soporte común 50/250 m:** delimitar área, escoger unidad de análisis y construir particiones espaciales; controlar registros compartidos y presencias colindantes.
 - **4 · Modelos:** reglas ambientales, RF sin filtración, PU/presencia-fondo cuando se justifique, calibración y evaluación espacial anidada.
 - **5 · Corredores:** integrar campos E, T, F y L en comparación reproducible con un commit fijado del repositorio independiente.
@@ -126,3 +126,31 @@ reports/private/                QA con metadatos sensibles, excluido de Git
 ## Conceptos principales
 
 **Punto de registro ≠ sitio único**. **Intersección con MINCUL ≠ fuente ministerial confirmada**. **Cuadrícula no etiquetada ≠ ausencia arqueológica**. **Buffer de 30 m ≠ presencia verificada en toda la superficie de la celda**. **Validación retrospectiva de visitas dirigidas ≠ estimación imparcial de la prevalencia en todo el valle**.
+
+## Etapa 2 — conciliación documental (auditoría disponible, fuente sin confirmar)
+
+En GitHub se distribuyen **solo código, pruebas y documentación**. Los originales y resultados con coordenadas están disponibles únicamente en el **paquete local privado** y no deben subirse a GitHub público. Las referencias iniciales a «edición ligera con datos» describen el ZIP local, **no la clonación pública**.
+
+Después de ejecutar las etapas 00–04 con las fuentes privadas instaladas:
+
+```bat
+python scripts\05_conciliar_fuentes.py
+python scripts\06_auditar_dominio.py
+python scripts\07_validar_revision.py
+python -m unittest discover -s tests -v
+```
+
+La Etapa 2 extrae nombres y códigos ministeriales de los KMZ y prepara una **revisión humana** para los 188 registros anteriores a las visitas, además de auditar la cobertura de la máscara 50/250 m. El archivo `02_revision_fuentes_EDITABLE_PRIVADA.csv` preserva las correcciones entre ejecuciones; la proximidad con MINCUL y las coincidencias con el Excel **no** asignan procedencia por sí mismas.
+
+Para resultados agregados, criterios de revisión y decisiones todavía abiertas, véase [docs/05_ETAPA2_CONCILIACION_Y_DOMINIO.md](docs/05_ETAPA2_CONCILIACION_Y_DOMINIO.md). La Etapa 2 **no** realiza entrenamiento ni aprueba el dominio automáticamente.
+
+
+## Referencia externa H4m (auditoría opcional, sin importar etiquetas)
+
+Se documentó la versión H4m del 19/11/2026 (commit `a4759fe409f176c2a5ee28e1a1a874c09de3c448`), sus 84 **celdas** etiquetadas a ~150 m, su máscara de 250 m, las diferencias hidrográficas/DEM y sus resultados de referencia. El script 08 compara **solo la grilla ambiental pública** con nuestros centros de 250 m y rechaza las tres columnas arqueológicas restringidas:
+
+```bat
+python scripts\08_auditar_referencia_h4m.py --h4m-grid data\private\reference\h4m\grilla_con_W_hidrica_publica.csv
+```
+
+El archivo ambiental H4m debe descargarse previamente desde el repositorio de referencia. **No hemos declarado idénticas las máscaras por compartir 12 826 celdas.** La comparación estadística entre modelos sigue pendiente. Véase [docs/06_REFERENCIA_EXTERNA_H4M.md](docs/06_REFERENCIA_EXTERNA_H4M.md).

@@ -1,0 +1,4 @@
+Etapa 2 — código público, con auditoría de referencia H4m.
+No incluye datos originales ni coordenadas privadas.
+Procedimiento: leer README.md y docs/05_ETAPA2_CONCILIACION_Y_DOMINIO.md y docs/06_REFERENCIA_EXTERNA_H4M.md.
+Para resultados privados usar el ZIP separado Canete_Etapa2_RESULTADOS_PRIVADOS.zip.

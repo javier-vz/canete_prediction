@@ -1,31 +1,101 @@
-# DENY by default: archaeological coordinates, GPS evidence, GIS data and images.
+# Cañete Prediction — repositorio público
+# Regla principal: el código se publica; los datos arqueológicos quedan locales.
+
+# 1. Datos originales, derivados y registros de campo (PRIVADOS)
 /data/private/
+/data/raw/
+/data/interim/
+/data/processed/
+/data/derived/
 /reports/private/
 /figures/private/
-/.env
-*.tif
-*.tiff
+/results/private/
+/outputs/private/
+/out/private/
+
+# 2. Geodatos y archivos potencialmente sensibles, incluso fuera de esas carpetas
+*.csv
+*.csv.gz
+*.tsv
+*.parquet
+*.feather
+*.xlsx
+*.xls
+*.ods
 *.gpkg
+*.gpkg-*
 *.shp
 *.shx
 *.dbf
 *.prj
+*.cpg
+*.qix
+*.geojson
 *.kml
 *.kmz
 *.gpx
-*.xlsx
-*.xls
-*.csv
-*.csv.gz
-*.parquet
-*.zip
+*.fgb
+*.gdb/
+*.tif
+*.tiff
+*.tfw
+*.vrt
+*.asc
+*.grd
+*.nc
+*.las
+*.laz
+
+# 3. Fotografías, documentos, paquetes y resultados binarios
 *.jpg
 *.jpeg
 *.png
 *.webp
+*.heic
+*.mp4
+*.mov
 *.pdf
+*.zip
+*.7z
+*.rar
+*.npy
+*.npz
+*.pkl
+*.pickle
+*.joblib
+*.sqlite
+*.db
+
+# 4. Credenciales y configuración local
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+secrets.yml
+secrets.yaml
+
+# 5. Python, Anaconda, pruebas y editores
 __pycache__/
+*.py[cod]
 .pytest_cache/
-*.pyc
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
 .ipynb_checkpoints/
+.venv/
+venv/
+env/
+.conda/
+build/
+dist/
+*.egg-info/
+.vscode/
+.idea/
 .DS_Store
+Thumbs.db
+
+# Se conservan los archivos de código, README, documentación, configuración,
+# tests y metadatos sin coordenadas (por ejemplo, metadata/input_manifest.json).
+# Los archivos públicos de datos requieren aprobación y una excepción deliberada.
