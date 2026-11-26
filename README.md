@@ -1,5 +1,7 @@
 # Lower Cañete Valley — Archaeological Predictive Modelling
 
+> **EDICIÓN LIGERA CON DATOS:** incluye fuentes geoespaciales extraídas, grillas, inventario, KML, Excel, cuadernos históricos y resultados recalculados; **omite tres ZIP históricos grandes** (`Modelo con distancia...`, `todo para mapas...`, `primera salida...`). Para conservar íntegra la trazabilidad de todos los paquetes originales utiliza la edición COMPLETA. Los scripts de las etapas 00–04 pueden utilizar los archivos presentes en `data/private/raw/`.
+
 **A reproducible reconstruction of archaeological inventories, spatial data and field-independent labels for a proposed JCAA paper.**
 
 > **Estado: ETAPA 1 · Reconstrucción de fuentes, inventario y grillas (verificada).**
@@ -21,15 +23,15 @@ conda activate canete-jcaa
 
 ## Datos incorporados en esta entrega
 
-Esta versión contiene los materiales originales del usuario, organizados y **sin cambios de contenido**:
+Esta versión contiene los originales principales y las capas SIG ya extraídas, organizados y **sin cambios de contenido**. Los tres archivos ZIP históricos de mayor tamaño están disponibles solo en la versión completa:
 
-- `data/private/inbox/`: siete fuentes necesarias para reproducir los scripts 00–04 (188 puntos unificados, KMZ MINCUL, grillas históricas y ZIP del DEM e hidrografía).
+- `data/private/inbox/`: cinco fuentes principales (188 puntos, KMZ MINCUL y ambas grillas). Los ZIP grandes originales del DEM e hidrografía se omiten porque las capas extraídas ya están en `data/private/raw/`.
 - `data/private/raw/`: fuentes SIG extraídas y originales de trabajo ya preparados por el script 00.
-- `data/private/archive/campo/`: hojas de observaciones, KM(L) de Nueva Esperanza y Cuiva, y ZIP de la primera salida.
+- `data/private/archive/campo/`: hojas de observaciones y KML de Nueva Esperanza y Cuiva. El ZIP de la primera salida está disponible únicamente en el paquete COMPLETO.
 - `data/private/archive/historicos/`: cinco cuadernos de los modelos originales, reunidos en su ZIP.
 - `data/private/derived/`: inventario maestro, dos grillas recalculadas y soporte territorial común **candidato** de 802 km².
 - `reports/private/`: auditorías de las etapas 00–04.
-- `metadata/input_manifest.json`: tamaños y huellas SHA-256 para comprobar integridad sin exponer coordenadas.
+- `metadata/input_manifest.json`: tamaños y huellas SHA-256 de los originales **incluidos en esta edición**; comprueba integridad sin exponer coordenadas.
 
 No se incluye `sitios_mc.gpkg` porque corresponde a Chachapoyas. Se omite la segunda copia idéntica de `grilla_modelo1_versionfinal.csv`, y la copia previa del ZIP hidrológico si sus miembros son idénticos.
 

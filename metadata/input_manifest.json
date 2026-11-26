@@ -39,20 +39,6 @@
       "source_name": "grilla_codigo2.csv"
     },
     {
-      "group": "inputs_to_pipeline",
-      "path": "data/private/inbox/todo para mapas-20261017T022546Z-1-001.zip",
-      "size_bytes": 74068113,
-      "sha256": "fce36b2546892ad0461bb2fc2afb7148973d6ab7300960efb217f3fd76ff13b2",
-      "source_name": "todo para mapas-20261017T022546Z-1-001.zip"
-    },
-    {
-      "group": "inputs_to_pipeline",
-      "path": "data/private/inbox/Modelo con distancia a cuerpos de agua-20261017T032758Z-1-001.zip",
-      "size_bytes": 105332085,
-      "sha256": "6cbffbe4f672971ca2f4427167f65b50cb6cd5132933b912276c18ba2ceb3bba",
-      "source_name": "Modelo con distancia a cuerpos de agua-20261017T032758Z-1-001.zip"
-    },
-    {
       "group": "field_material",
       "path": "data/private/archive/campo/Prospeccion puntos.xlsx",
       "size_bytes": 27962,
@@ -88,13 +74,6 @@
       "source_name": "cuiva poligono.kml"
     },
     {
-      "group": "field_material",
-      "path": "data/private/archive/campo/primera salida-20261017T014100Z-1-001.zip",
-      "size_bytes": 42110358,
-      "sha256": "a3a35c66975e3e18ab30813cd76063fe3b7e8da6dbda797b0c3fc4315aee2522",
-      "source_name": "primera salida-20261017T014100Z-1-001.zip"
-    },
-    {
       "group": "historical_notebooks",
       "path": "data/private/archive/historicos/Código con agua y putnos ya revisados-20261017T013731Z-1-001.zip",
       "size_bytes": 1177107,
@@ -114,5 +93,6 @@
     "data/private/derived/grilla_recalculada_50m_PRIVADA.csv.gz",
     "data/private/derived/inventario_maestro_previo_PRIVADO.csv",
     "data/private/derived/revision_procedencia_y_coordenadas_PRIVADO.csv"
-  ]
+  ],
+  "package_note": "Versión ligera: contiene grillas, KMZ/KML, hojas y notebook histórico, DEM/hidrografía extraídos y salidas derivadas, pero no archivos grandes ZIP históricos de mapas, hidrología, ni primera salida."
 }
